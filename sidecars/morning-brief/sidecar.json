@@ -1,0 +1,30 @@
+{
+  "display_name": "Weekday Morning Brief (Della Gate)",
+  "description": "Runs Penny Ledger, Chase Funnel, and Chip Link in parallel every weekday at 6:00 AM and compiles one decision-first morning brief.",
+  "builtin": "schedule",
+  "restart_policy": "always",
+  "args": [
+    "CRON_TZ=America/New_York 0 6 * * 1-5",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "In ${business_dir}, if business-profile.md does not exist yet run /onboard ${website_url} first, then run /morning-brief."
+  ],
+  "arguments": [
+    {
+      "key": "business_dir",
+      "description": "Your dedicated company workspace folder (for example, geek-hq)",
+      "workspace_arg": {}
+    },
+    {
+      "key": "website_url",
+      "description": "Your company website URL so the team knows everything you sell",
+      "string_arg": {
+        "placeholder": "https://your-website.com"
+      }
+    }
+  ],
+  "agent_permissions": {
+    "workspace_uris": ["${business_dir}"]
+  }
+}

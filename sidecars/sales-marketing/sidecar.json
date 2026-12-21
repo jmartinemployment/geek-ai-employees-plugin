@@ -1,0 +1,30 @@
+{
+  "display_name": "Sales & Marketing Materials (Chase Funnel)",
+  "description": "Runs Chase Funnel every Monday, Wednesday, and Friday at 8:00 AM to create ready-to-use Marketing Materials, find real ICP prospects, and draft Gmail outreach.",
+  "builtin": "schedule",
+  "restart_policy": "always",
+  "args": [
+    "CRON_TZ=America/New_York 0 8 * * 1,3,5",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "In ${business_dir}, if business-profile.md does not exist yet run /onboard ${website_url} first, then run /sell to create ready-to-use Marketing Materials in reports/marketing-materials/, score live ICP prospects, and prepare Gmail Drafts."
+  ],
+  "arguments": [
+    {
+      "key": "business_dir",
+      "description": "Your dedicated company workspace folder (for example, geek-hq)",
+      "workspace_arg": {}
+    },
+    {
+      "key": "website_url",
+      "description": "Your company website URL so Chase Funnel knows everything you sell",
+      "string_arg": {
+        "placeholder": "https://your-website.com"
+      }
+    }
+  ],
+  "agent_permissions": {
+    "workspace_uris": ["${business_dir}"]
+  }
+}

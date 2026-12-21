@@ -1,0 +1,30 @@
+{
+  "display_name": "Weekly Finance & Books Audit (Penny Ledger)",
+  "description": "Runs Penny Ledger every Monday at 7:00 AM to audit invoices, receivables, cash flow, and cloud/API spend.",
+  "builtin": "schedule",
+  "restart_policy": "always",
+  "args": [
+    "CRON_TZ=America/New_York 0 7 * * 1",
+    "agentapi",
+    "new-conversation",
+    "--",
+    "In ${business_dir}, if business-profile.md does not exist yet run /onboard ${website_url} first, then run /books."
+  ],
+  "arguments": [
+    {
+      "key": "business_dir",
+      "description": "Your dedicated company workspace folder (for example, geek-hq)",
+      "workspace_arg": {}
+    },
+    {
+      "key": "website_url",
+      "description": "Your company website URL so Penny Ledger knows your business setup",
+      "string_arg": {
+        "placeholder": "https://your-website.com"
+      }
+    }
+  ],
+  "agent_permissions": {
+    "workspace_uris": ["${business_dir}"]
+  }
+}

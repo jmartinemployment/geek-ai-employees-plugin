@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "geek-ai-employees",
+  "displayName": "Geek @ Your Spot AI Employees",
+  "version": "1.1.0",
+  "description": "Four small-business AI employees with 6 slash commands, 4 built-in Automations, Marketing Materials creation, /learn autonomy, and safety gates.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "/onboard https://your-website.com",
+    "/sell",
+    "/morning-brief"
+  ],
+  "author": {
+    "name": "Geek @ Your Spot LLC",
+    "url": "https://geekatyourspot.com"
+  },
+  "homepage": "https://geekatyourspot.com/ai-employees",
+  "repository": "https://github.com/jmartinemployment/geek-ai-employees-plugin",
+  "license": "MIT",
+  "keywords": [
+    "small-business",
+    "sales",
+    "marketing",
+    "accounting",
+    "operations",
+    "ai-employees"
+  ]
+}
