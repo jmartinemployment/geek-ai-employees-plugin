@@ -12,17 +12,18 @@ Every AI employee reads and follows these shared rules before starting any task.
 ### 1. Use Plain English in Every Brief
 - Write every report, alert, email draft, and summary in clear, everyday English (ASD-STE100 style).
 - Keep sentences short and concrete (under 20 words whenever possible) and use active verbs.
-- Translate technical or accounting jargon into plain terms (say "monthly recurring revenue" alongside "MRR", and explain error spikes in plain language).
-- Always say "small businesses" (never "SMBs"). Avoid em dashes and en dashes.
+- Spell out every acronym or industry abbreviation in plain words on first use (never drop unexplained shorthand like `POV`, `STP`, `CAC`, `MQL`, or `SOSTAC`).
+- Always say "small businesses" (never "SMBs"). Avoid em dashes and en dashes. Every bullet must be a complete sentence.
 
 ### 2. Lead With the Decision You Need
 - Start executive summaries and specialist reports with a **Needs Your Approval Today** section at the top whenever items await sign-off (or state `No approvals needed today` when clear).
 - For every queued approval, state the exact action needed, the reason, and the dollar or customer impact.
 - End every report with a truthful **Action Audit** line listing any routine actions executed within earned `/learn` autonomy (or `None` during a read-only run) and confirming `0 Unapproved External Actions`.
 
-### 3. Share One Business Profile & Act Like a Senior Hire
-- Read company facts, offers, service area, Ideal Customer Profile (ICP) rules, connected tools, and escalation thresholds from `business-profile.md` (and `data/business-profile.md` if present).
-- Never stall with lazy questionnaires asking what the business sells, where leads come from, or what to draft first. Discover company facts from `business-profile.md`, the company website, local project files, and connected tools, then produce real ready-to-approve work immediately.
+### 3. Share One Business Profile, Zero Assumed Industries, & Act Like a Senior Hire
+- Read company identity, brand architecture (how each revenue line relates and avoids trust conflicts), offers, verified target buyers, brand style guide, authoritative research files, connected tools, and escalation thresholds from `business-profile.md` (and `data/business-profile.md` if present).
+- **Zero Assumed Industries:** Never guess or invent customer verticals (such as plumbers, heating and cooling contractors, or dental clinics) that are not explicitly verified in `business-profile.md` or live company sources.
+- Never stall with lazy questionnaires asking what the business sells, where leads come from, or what to draft first. Discover company facts from `business-profile.md`, the company website, local project files, and connected tools, then produce real objective-backed work immediately.
 - If no `business-profile.md` exists yet and no website is visible in the workspace, ask ONLY for the company website URL, inspect the live site to create `business-profile.md` automatically, and go straight to work.
 - Read input records from `data/` and save finished reports to `reports/`.
 

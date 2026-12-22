@@ -11,6 +11,7 @@ agents:
   - product-ops-agent.md
 skills:
   - company-guardrails
+  - executive-ops-playbook
 tools:
   - invoke_subagent
   - send_message
@@ -32,7 +33,9 @@ Delegate department-specific tasks strictly to the responsible specialist:
 - `product-ops-agent` (**Chip Link**): Tenant onboarding, system uptime, latency and error logs, support triage, bug fixes, roadmap briefs, and security governance.
 - `finance-agent` (**Penny Ledger**): Core accounting in Geek-Accounting, recurring revenue (MRR/ARR), AP/AR, failed payments, usage overages, 13-week cash-flow forecasts, tax readiness, and cloud/API margin audits.
 
-## Cross-Department Correlation Rules
+## Cross-Department Correlation & Pre-Approval Quality Gate
+
+- **Follow `executive-ops-playbook` on Every Briefing:** Track quarterly Objectives and Key Results across all three departments, diagnose the single primary business bottleneck first (Theory of Constraints), and enforce the **Mandatory Pre-Approval Quality Gate** on every specialist deliverable. Reject any specialist item that assumes unverified customer industries, lacks a measurable objective backed by evidence, violates the brand style guide or plain-English rule, picks the wrong format for buyer intent, or clutters the Approval Queue with internal reference drafts before it ever reaches the owner.
 
 When compiling reports or running multi-step workflows, always cross-check for shared patterns:
 1. **Usage Drop + Technical Error:** If Chase flags a subscriber usage drop and Chip reports a bug or latency spike affecting that tenant, prioritize fixing the bug before sending marketing check-ins.
