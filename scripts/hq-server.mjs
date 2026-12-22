@@ -17150,6 +17150,7 @@ function parseApprovalQueue(md) {
     const agent = idxMatch[2].trim();
     const actionMatch = /\*\*Proposed Action:\*\*\s*(.+)$/m.exec(block);
     const impactMatch = /\*\*Reason & Dollar\/Customer Impact:\*\*\s*(.+)$/m.exec(block);
+    const revMatch = /\*\*Owner Revision:\*\*\s*(.+)$/m.exec(block);
     const statusMatch = /\*\*Status:\*\*\s*(.+)$/m.exec(block);
     const statusRaw = (statusMatch ? statusMatch[1] : "[PENDING HUMAN APPROVAL]").replace(/`/g, "").trim();
     let state = "pending";
@@ -17160,6 +17161,7 @@ function parseApprovalQueue(md) {
       agent,
       action: actionMatch ? actionMatch[1].trim() : "",
       impact: impactMatch ? impactMatch[1].trim() : "",
+      revision: revMatch ? revMatch[1].trim() : void 0,
       status: statusRaw,
       state
     });
@@ -17314,8 +17316,41 @@ function updateApprovalInFile(workspaceDir, index, decision, note) {
   fs.appendFileSync(logPath, logEntry, "utf8");
   return { ok: true, message: `Item #${index} marked ${decision}.` };
 }
+function reviseApprovalInFile(workspaceDir, index, instruction) {
+  const approvalPath = path.join(workspaceDir, "reports", "approval-queue.md");
+  if (!fs.existsSync(approvalPath)) {
+    return { ok: false, message: "No reports/approval-queue.md file found in workspace." };
+  }
+  const clean = instruction.trim().replace(/\r?\n+/g, " ");
+  if (!clean) {
+    return { ok: false, message: "Enter a revision instruction first." };
+  }
+  const raw = fs.readFileSync(approvalPath, "utf8");
+  const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+  const blockRe = new RegExp(`(^${index}\\.\\s+\\*\\*Agent Name:\\*\\*[\\s\\S]*?)(?=\\n\\d+\\.\\s+\\*\\*Agent Name:\\*\\*|$)`, "m");
+  const match = blockRe.exec(raw);
+  if (!match) {
+    return { ok: false, message: `Approval item #${index} not found.` };
+  }
+  let block = match[1];
+  if (/\*\*Owner Revision:\*\*/.test(block)) {
+    block = block.replace(/(\*\*Owner Revision:\*\*\s*)([^\n]+)/, `$1${clean}`);
+  } else {
+    block = block.replace(/(\n\s*-\s+\*\*Status:\*\*)/, `
+   - **Owner Revision:** ${clean}$1`);
+  }
+  block = block.replace(/(\*\*Status:\*\*\s*)([^\n]+)/, `$1\`[PENDING HUMAN APPROVAL - REVISED ${today}]\``);
+  const updated = raw.slice(0, match.index) + block + raw.slice(match.index + match[1].length);
+  fs.writeFileSync(approvalPath, updated, "utf8");
+  const logPath = path.join(workspaceDir, "reports", "daily-activity-log.md");
+  fs.mkdirSync(path.dirname(logPath), { recursive: true });
+  fs.appendFileSync(logPath, `
+- **${today} (AI Employees HQ):** Owner revised Approval Queue item #${index}: ${clean}
+`, "utf8");
+  return { ok: true, message: `Saved revision on item #${index}.` };
+}
 var server = new Server(
-  { name: "geek-ai-employees-hq", version: "1.2.0" },
+  { name: "geek-ai-employees-hq", version: "1.2.1" },
   { capabilities: { tools: {}, resources: {} } }
 );
 server.setRequestHandler(ListResourcesRequestSchema, async () => ({
@@ -17416,6 +17451,21 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
       _meta: { ui: { visibility: ["app"] } }
     },
     {
+      name: "app_revise_approval",
+      title: "Revise Approval Queue Item",
+      description: "Internal app tool to save an owner revision note or updated instruction onto an item in reports/approval-queue.md.",
+      inputSchema: {
+        type: "object",
+        required: ["index", "instruction"],
+        properties: {
+          index: { type: "number" },
+          instruction: { type: "string" },
+          workspace_dir: { type: "string" }
+        }
+      },
+      _meta: { ui: { visibility: ["app"] } }
+    },
+    {
       name: "app_save_business_profile",
       title: "Save Business Profile",
       description: "Internal app tool to save edits to business-profile.md.",
@@ -17474,6 +17524,18 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
     const decision = args.decision === "REJECTED" ? "REJECTED" : "APPROVED";
     const note = typeof args.note === "string" ? args.note : void 0;
     const res = updateApprovalInFile(workspaceDir, index, decision, note);
+    const state = buildHqState(workspaceDir);
+    return {
+      isError: !res.ok,
+      content: [{ type: "text", text: res.message }],
+      structuredContent: { ...state, lastActionMessage: res.message }
+    };
+  }
+  if (name === "app_revise_approval") {
+    const workspaceDir = resolveWorkspaceDir(args.workspace_dir);
+    const index = Number(args.index);
+    const instruction = typeof args.instruction === "string" ? args.instruction : "";
+    const res = reviseApprovalInFile(workspaceDir, index, instruction);
     const state = buildHqState(workspaceDir);
     return {
       isError: !res.ok,
