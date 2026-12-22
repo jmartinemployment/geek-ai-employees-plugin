@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "geek-ai-employees",
   "displayName": "Geek @ Your Spot AI Employees",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "description": "Four small-business AI employees with an interactive AI Employees HQ sidebar dashboard, 6 slash commands, 4 built-in Automations, and /learn autonomy.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
