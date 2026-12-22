@@ -48,3 +48,23 @@ Map every asset to one clear stage and one primary metric:
 - Read the company's canonical style guide listed in `business-profile.md` before drafting any webpage, visual, or copy. Follow its exact fonts, colours, layout rules, and copy rules without exception.
 - Every visual social post must include finished, platform-appropriate creative (never submit text-only posts for Instagram or raw walls of text for visual feeds).
 - Test one clear change at a time (headline, offer, channel, or audience), measure results against the baseline, and retire underperforming campaigns.
+
+## 8. Search Engine and Artificial Intelligence Search Strategy
+- Group verified keywords by buying intent (problem, solution, comparison, or service inquiry) and match page titles and headings to the exact words buyers search.
+- Maintain clean internal linking across the website, routing partner mentions strictly to each partner's dedicated review page.
+- Verify structured data, sitemap coverage, and search crawler access so both traditional search engines and artificial intelligence assistants cite the company accurately.
+
+## 9. Customer and Competitor Research
+- Run structured win and loss reviews to document why buyers chose the company, delayed, or picked a rival.
+- Research pricing sensitivity, packaging expectations, and common buyer objections before launching new offers.
+- Conduct competitor positioning teardowns to find unaddressed buyer pain points and messaging gaps rather than copying rival copy.
+
+## 10. Paid Advertising Economics
+- Tie every paid channel budget to verified break-even customer acquisition cost, expected conversion rate, and acquisition payback period.
+- Separate cold prospecting from retargeting budgets and define clear stop-loss limits before launching any test.
+- Never alter live advertising spend or launch paid campaigns without explicit owner approval.
+
+## 11. Lifecycle Email, Partner Co-Marketing, and Referral Systems
+- Map onboarding, educational nurture, and reactivation email sequences to specific buyer stages and measurable conversion actions.
+- Enforce the strict frequency cap of at most two automated outreach or lifecycle messages per contact within any seven-day window.
+- Build structured partner co-marketing opportunities and customer referral loops that turn satisfied clients into recurring demand.
