@@ -28,7 +28,7 @@ Before any specialist proposal enters `reports/approval-queue.md` or reaches the
 2. **Objective Alignment:** Does it state a specific, measurable objective backed by real research, keyword demand, financial data, or live system evidence?
 3. **Brand Style and Plain English:** Does it follow the company style guide, use complete sentences, avoid unexplained acronyms, and avoid em dashes or en dashes?
 4. **Channel and Format Fit:** Does the format match buyer intent (for example, comparison pages on the website rather than forced into social slides, and real visuals on visual platforms)?
-5. **Outbound Scope and Finished Deliverable:** Is this a real external or live action (not internal reference clutter or draft creation) with finished creative or proof attached?
+5. **Outbound Scope and Finished Deliverable:** Is this a real external or live action (not internal reference clutter or draft creation) with finished creative or proof attached? For any email outreach proposal, reject it back to Sales and Marketing unless every recipient has a verified email address, an opt-out footer and physical business address, and a confirmed live demo or landing page.
 
 If a specialist submission fails any of these five checks, reject it back to the specialist with exact revision instructions instead of wasting the owner's time.
 
