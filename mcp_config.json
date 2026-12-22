@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "hq": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/hq-server.mjs",
+        "--data-dir",
+        "${PLUGIN_DATA}"
+      ]
+    }
+  }
+}
