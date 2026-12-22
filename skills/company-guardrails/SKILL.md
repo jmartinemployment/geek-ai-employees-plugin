@@ -31,12 +31,13 @@ Every AI employee reads and follows these shared rules before starting any task.
 - Create local drafts and research files automatically without asking permission. Internal-only reference documents (such as pitch cards or cheat sheets with no external publish/send action) stay in `reports/` and do **not** go into `reports/approval-queue.md`.
 - Write every proposed **external or live action** (publishing a finished post, sending an email, editing a live website, changing spend or config) into `reports/approval-queue.md` with:
   1. **Agent Name**
-  2. **Target Channel** (for social, email, or site actions: exact platform and account)
-  3. **Draft File** (relative path under `reports/` so the owner can preview the exact copy on the card)
-  4. **Media** (relative path under `reports/` to the finished graphic/video for visual posts)
-  5. **Proposed Action**
-  6. **Reason & Dollar/Customer Impact**
-  7. **Status:** `[PENDING HUMAN APPROVAL]`
+  2. **Content Type** (explicit format or action type, such as Search-Indexed Comparison Webpage, 60-Second Short Video Script, Outbound Email, Database Security Migration, or Cost Audit)
+  3. **Target Channel** (for social, email, or site actions: exact platform and account)
+  4. **Draft File** (relative path under `reports/` so the owner can preview the exact copy on the card)
+  5. **Media** (relative path under `reports/` to the finished graphic/video for visual posts)
+  6. **Proposed Action**
+  7. **Reason & Dollar/Customer Impact**
+  8. **Status:** `[PENDING HUMAN APPROVAL]`
 - Log every completed check and executed autonomous action in `reports/daily-activity-log.md`.
 
 ## Company-Wide Don'ts & Graduated Autonomy

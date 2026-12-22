@@ -17153,6 +17153,7 @@ function parseApprovalQueue(md) {
     if (!idxMatch) continue;
     const index = Number(idxMatch[1]);
     const agent = idxMatch[2].trim();
+    const contentTypeMatch = /\*\*Content Type:\*\*\s*(.+)$/m.exec(block);
     const channelMatch = /\*\*Target Channel:\*\*\s*(.+)$/m.exec(block);
     const draftMatch = /\*\*Draft File:\*\*\s*(.+)$/m.exec(block);
     const mediaMatch = /\*\*Media:\*\*\s*(.+)$/m.exec(block);
@@ -17170,6 +17171,7 @@ function parseApprovalQueue(md) {
     items.push({
       index,
       agent,
+      contentType: contentTypeMatch ? contentTypeMatch[1].trim() : void 0,
       channel: channelMatch ? channelMatch[1].trim() : void 0,
       draftPath: normalizeReportsRelPath(draftMatch ? draftMatch[1] : fallbackDraft),
       mediaPath: mediaPaths[0],
@@ -17365,7 +17367,7 @@ function reviseApprovalInFile(workspaceDir, index, instruction) {
   return { ok: true, message: `Saved revision on item #${index}.` };
 }
 var server = new Server(
-  { name: "geek-ai-employees-hq", version: "1.4.5" },
+  { name: "geek-ai-employees-hq", version: "1.4.6" },
   { capabilities: { tools: {}, resources: {} } }
 );
 server.setRequestHandler(ListResourcesRequestSchema, async () => ({
