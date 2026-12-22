@@ -17166,12 +17166,14 @@ function parseApprovalQueue(md) {
     let state = "pending";
     if (/APPROVED/i.test(statusRaw)) state = "approved";
     else if (/REJECTED/i.test(statusRaw)) state = "rejected";
+    const mediaPaths = mediaMatch ? mediaMatch[1].split(",").map((s) => normalizeReportsRelPath(s)).filter((s) => Boolean(s)) : [];
     items.push({
       index,
       agent,
       channel: channelMatch ? channelMatch[1].trim() : void 0,
       draftPath: normalizeReportsRelPath(draftMatch ? draftMatch[1] : fallbackDraft),
-      mediaPath: normalizeReportsRelPath(mediaMatch ? mediaMatch[1] : void 0),
+      mediaPath: mediaPaths[0],
+      mediaPaths: mediaPaths.length > 0 ? mediaPaths : void 0,
       action,
       impact: impactMatch ? impactMatch[1].trim() : "",
       revision: revMatch ? revMatch[1].trim() : void 0,
@@ -17363,7 +17365,7 @@ function reviseApprovalInFile(workspaceDir, index, instruction) {
   return { ok: true, message: `Saved revision on item #${index}.` };
 }
 var server = new Server(
-  { name: "geek-ai-employees-hq", version: "1.2.3" },
+  { name: "geek-ai-employees-hq", version: "1.2.4" },
   { capabilities: { tools: {}, resources: {} } }
 );
 server.setRequestHandler(ListResourcesRequestSchema, async () => ({
