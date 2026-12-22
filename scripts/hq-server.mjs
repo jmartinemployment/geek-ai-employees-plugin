@@ -17365,7 +17365,7 @@ function reviseApprovalInFile(workspaceDir, index, instruction) {
   return { ok: true, message: `Saved revision on item #${index}.` };
 }
 var server = new Server(
-  { name: "geek-ai-employees-hq", version: "1.4.2" },
+  { name: "geek-ai-employees-hq", version: "1.4.3" },
   { capabilities: { tools: {}, resources: {} } }
 );
 server.setRequestHandler(ListResourcesRequestSchema, async () => ({
