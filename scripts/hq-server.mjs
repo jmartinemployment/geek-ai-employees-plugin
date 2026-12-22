@@ -17140,6 +17140,11 @@ function resolveWorkspaceDir(requested) {
   }
   return process.cwd();
 }
+function normalizeReportsRelPath(raw) {
+  if (!raw) return void 0;
+  const cleaned = raw.replace(/`/g, "").trim().replace(/^\/+/, "").replace(/^reports\//, "");
+  return cleaned || void 0;
+}
 function parseApprovalQueue(md) {
   const items = [];
   const blocks = md.split(/\n(?=\d+\.\s+\*\*Agent Name:\*\*)/);
@@ -17148,10 +17153,15 @@ function parseApprovalQueue(md) {
     if (!idxMatch) continue;
     const index = Number(idxMatch[1]);
     const agent = idxMatch[2].trim();
+    const channelMatch = /\*\*Target Channel:\*\*\s*(.+)$/m.exec(block);
+    const draftMatch = /\*\*Draft File:\*\*\s*(.+)$/m.exec(block);
+    const mediaMatch = /\*\*Media:\*\*\s*(.+)$/m.exec(block);
     const actionMatch = /\*\*Proposed Action:\*\*\s*(.+)$/m.exec(block);
     const impactMatch = /\*\*Reason & Dollar\/Customer Impact:\*\*\s*(.+)$/m.exec(block);
     const revMatch = /\*\*Owner Revision:\*\*\s*(.+)$/m.exec(block);
     const statusMatch = /\*\*Status:\*\*\s*(.+)$/m.exec(block);
+    const action = actionMatch ? actionMatch[1].trim() : "";
+    const fallbackDraft = !draftMatch ? /`(reports\/[^`]+\.md)`/.exec(action)?.[1] : void 0;
     const statusRaw = (statusMatch ? statusMatch[1] : "[PENDING HUMAN APPROVAL]").replace(/`/g, "").trim();
     let state = "pending";
     if (/APPROVED/i.test(statusRaw)) state = "approved";
@@ -17159,7 +17169,10 @@ function parseApprovalQueue(md) {
     items.push({
       index,
       agent,
-      action: actionMatch ? actionMatch[1].trim() : "",
+      channel: channelMatch ? channelMatch[1].trim() : void 0,
+      draftPath: normalizeReportsRelPath(draftMatch ? draftMatch[1] : fallbackDraft),
+      mediaPath: normalizeReportsRelPath(mediaMatch ? mediaMatch[1] : void 0),
+      action,
       impact: impactMatch ? impactMatch[1].trim() : "",
       revision: revMatch ? revMatch[1].trim() : void 0,
       status: statusRaw,
@@ -17350,7 +17363,7 @@ function reviseApprovalInFile(workspaceDir, index, instruction) {
   return { ok: true, message: `Saved revision on item #${index}.` };
 }
 var server = new Server(
-  { name: "geek-ai-employees-hq", version: "1.2.2" },
+  { name: "geek-ai-employees-hq", version: "1.2.3" },
   { capabilities: { tools: {}, resources: {} } }
 );
 server.setRequestHandler(ListResourcesRequestSchema, async () => ({
@@ -17424,6 +17437,20 @@ server.setRequestHandler(ListToolsRequestSchema, async () => ({
       name: "app_read_report",
       title: "Read Workspace Report",
       description: "Internal app tool to read a markdown report inside reports/.",
+      inputSchema: {
+        type: "object",
+        required: ["rel_path"],
+        properties: {
+          rel_path: { type: "string" },
+          workspace_dir: { type: "string" }
+        }
+      },
+      _meta: { ui: { visibility: ["app"] } }
+    },
+    {
+      name: "app_read_media",
+      title: "Read Workspace Media Asset",
+      description: "Internal app tool to read an image asset under reports/ as a data URI for inline Approval Queue previews.",
       inputSchema: {
         type: "object",
         required: ["rel_path"],
@@ -17515,6 +17542,49 @@ server.setRequestHandler(CallToolRequestSchema, async (req) => {
         relPath,
         absoluteUri: pathToFileURL(target).href,
         content
+      }
+    };
+  }
+  if (name === "app_read_media") {
+    const workspaceDir = resolveWorkspaceDir(args.workspace_dir);
+    const relPath = String(args.rel_path || "").replace(/^\/+/, "").replace(/^reports\//, "");
+    const reportsRoot = path.resolve(workspaceDir, "reports");
+    const target = path.resolve(reportsRoot, relPath);
+    if (!target.startsWith(reportsRoot + path.sep) || !fs.existsSync(target)) {
+      return {
+        isError: true,
+        content: [{ type: "text", text: `Media asset not found: ${relPath}` }]
+      };
+    }
+    const ext = path.extname(target).toLowerCase();
+    const mimeMap = {
+      ".png": "image/png",
+      ".jpg": "image/jpeg",
+      ".jpeg": "image/jpeg",
+      ".webp": "image/webp",
+      ".gif": "image/gif"
+    };
+    const mimeType = mimeMap[ext];
+    if (!mimeType) {
+      return {
+        isError: true,
+        content: [{ type: "text", text: `Unsupported media type: ${ext}` }]
+      };
+    }
+    const stat = fs.statSync(target);
+    if (stat.size > 6 * 1024 * 1024) {
+      return {
+        isError: true,
+        content: [{ type: "text", text: `Media asset too large (${stat.size} bytes): ${relPath}` }]
+      };
+    }
+    const dataUrl = `data:${mimeType};base64,${fs.readFileSync(target).toString("base64")}`;
+    return {
+      content: [{ type: "text", text: `Loaded media ${relPath}` }],
+      structuredContent: {
+        relPath,
+        mimeType,
+        dataUrl
       }
     };
   }
