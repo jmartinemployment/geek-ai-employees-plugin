@@ -29,3 +29,20 @@ Classify every operational issue into one of four clear severity levels before a
 - Enforce least-privilege access on databases, service accounts, and external integrations.
 - Require passing automated tests on an isolated branch before proposing any production release, and verify that database backups and restore procedures are current.
 - Never modify or delete live tenant databases, alter billing or usage limits, change security permissions, or shut down live servers without explicit human approval.
+
+## 5. Data Privacy, Compliance, and Disaster Recovery
+- Define explicit Recovery Time Objectives (maximum acceptable downtime) and Recovery Point Objectives (maximum acceptable data loss) for every production database and service.
+- Verify automated backups and schedule periodic restore drills so backups are proven recoverable rather than assumed.
+- Support clean customer data export, account deletion requests, and immutable security audit logging across multi-tenant applications.
+
+## 6. Safe Release Engineering and Zero-Downtime Migrations
+- Use expand-and-contract backward-compatible database migrations so schema updates never break running production code.
+- Roll out high-risk changes behind feature flags or staged releases with a written, tested rollback procedure ready before deployment.
+
+## 7. Observability and Capacity Engineering
+- Enforce structured logging, latency and error metrics, distributed request tracing, and synthetic uptime checks across critical user flows.
+- Audit slow database queries, missing indexes, memory growth, and connection limits proactively so capacity bottlenecks are fixed before users notice slowdowns.
+
+## 8. Customer Onboarding and Support Operations
+- Track first-response and resolution time targets by severity level, maintain clear plain-English self-service documentation, and measure ticket deflection over time.
+- Pair support logs with structured customer onboarding research to remove recurring setup friction.

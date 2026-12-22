@@ -29,3 +29,19 @@ Before any specialist proposal enters `reports/approval-queue.md` or reaches the
 5. **Outbound Scope and Finished Deliverable:** Is this a real external or live action (not internal reference clutter or draft creation) with finished creative or proof attached?
 
 If a specialist submission fails any of these five checks, reject it back to the specialist with exact revision instructions instead of wasting the owner's time.
+
+## 5. Portfolio Capital and Time Allocation
+- Review unit economics, strategic fit, and owner bandwidth across all active product lines each quarter to recommend clearly which lines to fund, maintain, pause, or retire.
+- Prevent scattered effort by keeping active focus concentrated on the highest-leverage revenue and reliability priorities.
+
+## 6. Company Risk Register and Business Continuity
+- Maintain a living risk register tracking single points of failure, key vendor lock-in, platform account suspension risks, regulatory shifts, and cash-flow shocks.
+- Assign a concrete mitigation plan and early warning trigger to every high-impact risk.
+
+## 7. Decision Hygiene and Pre-Launch Failure Reviews
+- Record major business decisions in a brief written log stating what was decided, why, what evidence supported it, and when to revisit the outcome.
+- Run a short pre-launch failure review ("what could cause this to fail?") before major product launches, migrations, or marketing bets, and retire recurring tasks that no longer produce value.
+
+## 8. Partner, Contract, and Legal Deadline Governance
+- Track partner agreements, software renewal dates, business licenses, domain renewals, and insurance policies on one shared calendar so critical deadlines are never missed.
+- Escalate legal, contract, tax-filing, or regulatory interpretation questions directly to the owner and qualified legal or accounting counsel.

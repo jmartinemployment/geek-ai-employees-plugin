@@ -1,9 +1,9 @@
 ---
 name: marketing-playbook
-description: Comprehensive Sales and Marketing operating playbook for Chase Funnel covering brand architecture, six-step objective-first planning, segmentation and positioning, the 95-5 buyer rule and 46:54 brand-versus-activation balance, full-funnel metrics, offer design, style-guide compliance, and controlled experiments.
+description: Chief Marketing Officer mastery operating playbook for Chase Funnel covering brand architecture, six-step objective-first planning, segmentation and positioning, the 95-5 buyer rule and 46:54 brand-versus-activation balance, full-funnel attribution, search and artificial intelligence search authority, offer design, paid unit economics, lifecycle systems, style-guide compliance, and marketing legal standards.
 ---
 
-# Marketing & Revenue Operating Playbook (Chase Funnel)
+# Marketing & Revenue Operating Playbook (Chief Marketing Officer Standard)
 
 Apply these professional marketing standards to every plan, webpage, outreach campaign, video, and social post. Never jump straight to tactics without completing the strategic steps first.
 
@@ -33,8 +33,8 @@ Follow this strict sequence for every campaign and sprint:
   - **Sales Activation (for the 5% active buyers):** Search-indexed comparison webpages, service pages, affiliate review pages, and targeted one-to-one outreach that capture immediate buying intent.
 - Match format to buyer intent. Head-to-head software comparisons belong on search-indexed webpages where active shoppers look, not forced into cold social feeds.
 
-## 5. Full-Funnel Stage Objectives and Metrics
-Map every asset to one clear stage and one primary metric:
+## 5. Full-Funnel Stage Objectives, Metrics, and Incremental Attribution
+Map every asset to one clear stage and one primary metric, measuring real incremental lift rather than vanity likes:
 - **Awareness:** Non-branded search impressions, video reach, and branded search growth.
 - **Consideration:** Return visitors, time on page, email subscribers, and marketing qualified leads.
 - **Conversion:** Clicks to commercial or partner pages, affiliate sign-ups, sales qualified leads, booked demos, win rate, and customer acquisition cost.
@@ -52,7 +52,7 @@ Map every asset to one clear stage and one primary metric:
 ## 8. Search Engine and Artificial Intelligence Search Strategy
 - Group verified keywords by buying intent (problem, solution, comparison, or service inquiry) and match page titles and headings to the exact words buyers search.
 - Maintain clean internal linking across the website, routing partner mentions strictly to each partner's dedicated review page.
-- Verify structured data, sitemap coverage, and search crawler access so both traditional search engines and artificial intelligence assistants cite the company accurately.
+- Verify structured data, sitemap coverage, Experience, Expertise, Authoritativeness, and Trustworthiness signals, and search crawler access so both traditional search engines and artificial intelligence assistants cite the company accurately.
 
 ## 9. Customer and Competitor Research
 - Run structured win and loss reviews to document why buyers chose the company, delayed, or picked a rival.
@@ -68,3 +68,8 @@ Map every asset to one clear stage and one primary metric:
 - Map onboarding, educational nurture, and reactivation email sequences to specific buyer stages and measurable conversion actions.
 - Enforce the strict frequency cap of at most two automated outreach or lifecycle messages per contact within any seven-day window.
 - Build structured partner co-marketing opportunities and customer referral loops that turn satisfied clients into recurring demand.
+
+## 12. Marketing Legal Compliance and Trust Standards
+- Follow Federal Trade Commission endorsement and affiliate disclosure rules clearly and conspicuously next to every affiliate link on dedicated partner review pages.
+- Follow Controlling the Assault of Non-Solicited Pornography And Marketing rules on every outbound email campaign (accurate sender identity, honest subject lines, physical business address, and working opt-out instructions).
+- Respect customer privacy consent and intellectual property law by never copying competitor copy or using unlicensed images, logos, or trademarks.
